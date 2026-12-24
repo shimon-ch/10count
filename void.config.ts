@@ -1,5 +1,7 @@
 import { defineConfig } from "void/config";
 
+const siteUrl = "https://10count.shimon-ch.workers.dev";
+
 export default defineConfig({
   target: "cloudflare",
   output: "static",
@@ -22,8 +24,8 @@ export default defineConfig({
       { name: "theme-color", content: "#1f1f1f" },
       { property: "og:title", content: "10COUNT OFFICIAL SITE" },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://10count.site/ogp.png" },
-      { property: "og:url", content: "https://10count.site/" },
+      { property: "og:image", content: `${siteUrl}/ogp.png` },
+      { property: "og:url", content: `${siteUrl}/` },
       {
         property: "og:description",
         content: "10COUNTは30代限界男性3人組によるゲーム実況グループです",
@@ -31,7 +33,7 @@ export default defineConfig({
       { property: "og:site_name", content: "10COUNT OFFICIAL SITE" },
       { property: "og:locale", content: "ja_JP" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Twitter" },
+      { name: "twitter:site", content: "@count10x" },
     ],
     link: [
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },

@@ -18,8 +18,12 @@ vp preview   # ビルド結果の確認
 
 ## デプロイ
 
+`main` に push すると、GitHub Actions(`.github/workflows/deploy.yml`)が検査とビルドをしてから Cloudflare に公開する。リポジトリの Secrets に `CLOUDFLARE_API_TOKEN` が必要で、未登録の間は公開だけを省略する。
+
+手元から公開する場合は次を実行する。初回は Cloudflare へのサインインを求められる。
+
 ```sh
-yarn void deploy
+vp run deploy
 ```
 
-初回は Cloudflare へのサインインを求められる。サイト名やメタ情報は `void.config.ts` にある。
+サイト名、URL、メタ情報は `void.config.ts` にある。
