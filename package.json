@@ -8,7 +8,7 @@
     "build": "vp build",
     "preview": "vp preview",
     "check": "vp check",
-    "deploy": "void deploy",
+    "deploy": "void deploy --platform cloudflare",
     "postinstall": "void prepare"
   },
   "dependencies": {
