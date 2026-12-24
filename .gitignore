@@ -8,12 +8,13 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
-
-# production
-/build
+# build output and generated files
+/dist
+/.void/
+/.cloudflare/
+/.wrangler/
+.void-wrangler.jsonc
+*.tsbuildinfo
 
 # misc
 .DS_Store
@@ -26,10 +27,8 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # local env files
-.env*.local
-
-# vercel
-.vercel
+.env
+.env.*
 
 # editors
 .idea

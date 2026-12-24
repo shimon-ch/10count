@@ -1,0 +1,251 @@
+/*
+ * オープニングの流れ(秒)
+ *   0.00 - 2.80  カウンターが 0 から 10 まで回る
+ *   3.24 - 3.56  背景と文字の色が反転する
+ *   4.00 - 5.60  文字にノイズが走る
+ *   6.76 - 7.14  レイヤーが右から画面を覆う
+ *   7.34 - 7.79  全体が左へ閉じる
+ * 閉じた後にトップの写真が現れる(pages/index.module.css の .cover)
+ */
+.base {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  animation: close 0.45s var(--ease-in-out-quint) 7.34s forwards;
+}
+
+.layer {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-text);
+  transform: scaleX(0);
+  transform-origin: right;
+  animation: cover 0.38s var(--ease-in-out-quint) 6.76s forwards;
+}
+
+.loading {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-en);
+  font-size: 3.2rem;
+  color: var(--color-base);
+  background-color: var(--color-text);
+  animation: invert 0.32s ease-in-out 3.24s forwards;
+}
+
+.counterWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.counterWrapper::before,
+.counterWrapper::after {
+  position: absolute;
+  top: 0;
+  overflow: hidden;
+  clip: rect(0, 900px, 0, 0);
+  color: var(--color-text);
+  content: attr(data-text);
+  background: var(--color-base);
+}
+
+.counterWrapper::before {
+  left: -2px;
+  text-shadow: 1px 0 blue;
+  animation: noise-before 1.6s linear 4s alternate-reverse forwards;
+}
+
+.counterWrapper::after {
+  left: 2px;
+  text-shadow: -1px 0 red;
+  animation: noise-after 0.6s linear 4s alternate-reverse forwards;
+}
+
+.counterFrame {
+  height: 1em;
+  overflow: hidden;
+}
+
+.counter {
+  display: flex;
+  flex-direction: column;
+  animation: count 2.8s var(--ease-in-out-quint) forwards;
+}
+
+@media (min-width: 768px) {
+  .loading {
+    font-size: 5.6rem;
+  }
+}
+
+@keyframes count {
+  to {
+    transform: translateY(calc(-100% + 1em));
+  }
+}
+
+@keyframes invert {
+  to {
+    color: var(--color-text);
+    background-color: var(--color-base);
+  }
+}
+
+@keyframes cover {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes close {
+  to {
+    visibility: hidden;
+    transform: scaleX(0);
+  }
+}
+
+@keyframes noise-after {
+  0% {
+    clip: rect(77px, 9999px, 6px, 0);
+  }
+  5% {
+    clip: rect(65px, 9999px, 70px, 0);
+  }
+  10% {
+    clip: rect(82px, 9999px, 82px, 0);
+  }
+  15% {
+    clip: rect(32px, 9999px, 35px, 0);
+  }
+  20% {
+    clip: rect(31px, 9999px, 49px, 0);
+  }
+  25% {
+    clip: rect(18px, 9999px, 46px, 0);
+  }
+  30% {
+    clip: rect(94px, 9999px, 64px, 0);
+  }
+  35% {
+    clip: rect(69px, 9999px, 31px, 0);
+  }
+  40% {
+    clip: rect(6px, 9999px, 72px, 0);
+  }
+  45% {
+    clip: rect(25px, 9999px, 35px, 0);
+  }
+  50% {
+    clip: rect(82px, 9999px, 26px, 0);
+  }
+  55% {
+    clip: rect(7px, 9999px, 92px, 0);
+  }
+  60% {
+    clip: rect(54px, 9999px, 30px, 0);
+  }
+  65% {
+    clip: rect(86px, 9999px, 90px, 0);
+  }
+  70% {
+    clip: rect(38px, 9999px, 65px, 0);
+  }
+  75% {
+    clip: rect(41px, 9999px, 66px, 0);
+  }
+  80% {
+    clip: rect(31px, 9999px, 37px, 0);
+  }
+  85% {
+    clip: rect(8px, 9999px, 12px, 0);
+  }
+  90% {
+    clip: rect(50px, 9999px, 69px, 0);
+  }
+  95% {
+    clip: rect(7px, 9999px, 42px, 0);
+  }
+  100% {
+    clip: rect(14px, 9999px, 57px, 0);
+  }
+}
+
+@keyframes noise-before {
+  0% {
+    clip: rect(18px, 9999px, 13px, 0);
+  }
+  5% {
+    clip: rect(74px, 9999px, 51px, 0);
+  }
+  10% {
+    clip: rect(33px, 9999px, 65px, 0);
+  }
+  15% {
+    clip: rect(64px, 9999px, 66px, 0);
+  }
+  20% {
+    clip: rect(75px, 9999px, 6px, 0);
+  }
+  25% {
+    clip: rect(40px, 9999px, 49px, 0);
+  }
+  30% {
+    clip: rect(71px, 9999px, 1px, 0);
+  }
+  35% {
+    clip: rect(42px, 9999px, 73px, 0);
+  }
+  40% {
+    clip: rect(92px, 9999px, 57px, 0);
+  }
+  45% {
+    clip: rect(4px, 9999px, 33px, 0);
+  }
+  50% {
+    clip: rect(4px, 9999px, 34px, 0);
+  }
+  55% {
+    clip: rect(49px, 9999px, 25px, 0);
+  }
+  60% {
+    clip: rect(24px, 9999px, 44px, 0);
+  }
+  65% {
+    clip: rect(31px, 9999px, 99px, 0);
+  }
+  70% {
+    clip: rect(54px, 9999px, 83px, 0);
+  }
+  75% {
+    clip: rect(57px, 9999px, 97px, 0);
+  }
+  80% {
+    clip: rect(3px, 9999px, 15px, 0);
+  }
+  85% {
+    clip: rect(84px, 9999px, 34px, 0);
+  }
+  90% {
+    clip: rect(100px, 9999px, 88px, 0);
+  }
+  95% {
+    clip: rect(91px, 9999px, 59px, 0);
+  }
+  100% {
+    clip: rect(10px, 9999px, 87px, 0);
+  }
+}

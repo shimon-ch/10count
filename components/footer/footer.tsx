@@ -1,8 +1,8 @@
-import { themeClass, footerStyle } from "./footer.css.ts";
+import styles from "./footer.module.css";
 
 export default function Footer() {
   return (
-    <footer className={`${footerStyle}`}>
+    <footer className={styles.footer}>
       <p>&copy; 10COUNT.</p>
     </footer>
   );
