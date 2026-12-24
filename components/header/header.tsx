@@ -1,16 +1,11 @@
-import {
-  themeClass,
-  headerStyle,
-  headerLogoStyle,
-  headerLogoSvg,
-} from "./header.css.ts";
+import styles from "./header.module.css";
 
 export default function Header() {
   return (
-    <header className={`${headerStyle}`}>
-      <h1 className={`${headerLogoStyle}`}>
+    <header className={styles.header}>
+      <h1>
         <svg
-          className={`${headerLogoSvg}`}
+          className={styles.logo}
           viewBox={"0 0 1070 145"}
           xmlns={"http://www.w3.org/2000/svg"}
           xmlSpace={"preserve"}

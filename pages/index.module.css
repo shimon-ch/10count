@@ -1,0 +1,184 @@
+.hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+}
+
+.photo {
+  position: relative;
+}
+
+/* オープニングが閉じた後(7.79秒)に、左の写真から順に現れる */
+.cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-base);
+  transform-origin: left;
+  animation: reveal 0.38s var(--ease-in-out-quint) 7.79s forwards;
+}
+
+.photo:nth-child(2) .cover {
+  animation-delay: 8.02s;
+}
+
+.photo:nth-child(3) .cover {
+  animation-delay: 8.25s;
+}
+
+@keyframes reveal {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.heroLogo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heroLogo img {
+  width: 35vw;
+  height: 35vw;
+}
+
+.lead {
+  display: flex;
+  justify-content: center;
+  padding: 4rem 0 3.75rem;
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.links {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.youtube {
+  width: 45px;
+  height: 45px;
+}
+
+.twitter {
+  width: 42px;
+  height: 34px;
+}
+
+.memberSection {
+  margin-top: 3rem;
+}
+
+.section {
+  margin-top: 5rem;
+}
+
+.sectionTitle {
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.comingSoon {
+  padding-block: 6rem;
+  text-align: center;
+}
+
+.members {
+  display: grid;
+  gap: 4rem;
+  width: 85%;
+  margin-inline: auto;
+}
+
+.member {
+  display: grid;
+  grid-template-rows: max-content 1fr;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.memberName {
+  grid-column: span 2;
+  margin-top: 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 2rem;
+}
+
+.memberBio {
+  grid-column: span 2;
+  margin-top: 1rem;
+}
+
+.memberImage {
+  grid-row: 1 / 3;
+  grid-column-start: 1;
+  width: 65%;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .heroLogo {
+    display: none;
+  }
+
+  .lead {
+    padding: 6.5rem 0 6.25rem;
+    font-size: 3rem;
+  }
+
+  .links {
+    gap: 24px;
+  }
+
+  .youtube {
+    width: 65px;
+    height: 65px;
+  }
+
+  .twitter {
+    width: 56px;
+    height: 46px;
+  }
+
+  .memberSection {
+    margin-top: 4rem;
+  }
+
+  .section {
+    margin-top: 6rem;
+  }
+
+  .sectionTitle {
+    margin-bottom: 3rem;
+    font-size: 3rem;
+  }
+
+  .members {
+    gap: 2.5rem;
+  }
+
+  .member {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .memberName {
+    margin-top: 0;
+  }
+
+  .memberImage {
+    width: auto;
+  }
+}
