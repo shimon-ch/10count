@@ -1,0 +1,15 @@
+# vite を Vite+ の本体に差し替える。vite-plus を更新したら同じ版にそろえる
+overrides:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+
+# 公開直後の版もすぐ使う
+minimumReleaseAge: 0
+
+# Node.js と pnpm の版は Vite+ が管理する
+runtimeOnFail: ignore
+pmOnFail: ignore
+
+# インストール時スクリプトは実行しなくても検査、ビルド、公開に影響しない
+allowBuilds:
+  esbuild: false
+  workerd: false
