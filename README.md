@@ -14,7 +14,7 @@ vp build     # 本番ビルド(dist/client に HTML を出力)
 vp preview   # ビルド結果の確認
 ```
 
-`vp` は `package.json` の `packageManager` に書かれた pnpm を裏で使うので、pnpm を自分で入れる必要はない。パッケージの追加は `vp add <名前>`、更新は `vp update --latest` で行う。`vite-plus` を更新したら、`pnpm-workspace.yaml` と `package.json` の `vite` を、その `vite-plus` が依存する `@voidzero-dev/vite-plus-core` と同じ版にそろえる。
+`vp` は `package.json` の `packageManager` に書かれた pnpm を裏で使うので、pnpm を自分で入れる必要はない。パッケージの追加は `vp add <名前>`、更新は `vp update --latest` で行う。`vite-plus` を更新したら、`pnpm-workspace.yaml` の `vite` を、その `vite-plus` が依存する `@voidzero-dev/vite-plus-core` と同じ版にそろえる(`npm view vite-plus dependencies.vite` で確認できる)。
 
 ## デプロイ
 
