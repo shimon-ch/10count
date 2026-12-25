@@ -29,6 +29,7 @@ jobs:
       group: deploy-production
     env:
       HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
     steps:
       - name: Skip without a token
         if: env.HAS_TOKEN != 'true'
@@ -45,3 +46,11 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: vp run deploy
+      # デプロイの後に置く。最新の版が公開中でないと Cloudflare が変更を受け付けない
+      - name: Send the YouTube API key to the Worker
+        if: env.HAS_TOKEN == 'true' && env.YOUTUBE_API_KEY != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          mkdir -p .void && echo '{"platform":"cloudflare"}' > .void/project.json
+          printf '%s' "$YOUTUBE_API_KEY" | vp exec void secret put YOUTUBE_API_KEY

@@ -1,6 +1,6 @@
 # ゲーム実況グループ 10COUNTの公式サイト
 
-[Vite+](https://viteplus.dev/) と [Void](https://void.cloud/) で作り、Cloudflare Workers の静的アセットとして配信する。
+[Vite+](https://viteplus.dev/) と [Void](https://void.cloud/) で作り、Cloudflare Workers で配信する。
 
 ## 開発
 
@@ -27,3 +27,9 @@ vp run deploy
 ```
 
 サイト名、URL、メタ情報は `void.config.ts` にある。
+
+## YouTube の動画一覧
+
+トップページの VIDEO は、YouTube Data API から最新の動画を取得して表示する。トップページだけは Cloudflare Workers が組み立て、10 分間キャッシュする(`pages/index.server.ts`)。動画が増えてもデプロイし直す必要はない。
+
+API キーは、リポジトリの Secrets に `YOUTUBE_API_KEY` として登録すると、デプロイのときに Worker へ送られる。未登録の間は COMING SOON になる。手元で試すときは、`.env` に `YOUTUBE_API_KEY=...` と書く。
