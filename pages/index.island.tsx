@@ -2,8 +2,15 @@ import Container from "../components/container/container";
 import Footer from "../components/footer/footer";
 import Header from "../components/header/header";
 import Loading from "../components/loading/loading";
+import { CHANNEL_URL } from "../lib/youtube";
 import "../styles/global.css";
 import styles from "./index.module.css";
+import type { Props } from "./index.server";
+
+const dateFormat = new Intl.DateTimeFormat("ja-JP", {
+  dateStyle: "medium",
+  timeZone: "Asia/Tokyo",
+});
 
 const heroImages = [
   "/images/img_kakeru01.webp",
@@ -29,7 +36,7 @@ const members = [
   },
 ];
 
-export default function Home() {
+export default function Home({ videos }: Props) {
   return (
     <>
       <Loading />
@@ -58,12 +65,7 @@ export default function Home() {
           </p>
 
           <div className={styles.links}>
-            <a
-              href="https://www.youtube.com/channel/UCpAeYTv3UN48xW0LaavXnPw"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="YouTube"
-            >
+            <a href={CHANNEL_URL} target="_blank" rel="noreferrer" aria-label="YouTube">
               <svg
                 className={styles.youtube}
                 xmlns="http://www.w3.org/2000/svg"
@@ -113,6 +115,65 @@ export default function Home() {
                 </div>
               ))}
             </div>
+          </Container>
+        </section>
+
+        <section className={styles.section}>
+          <Container>
+            <h2 className={styles.sectionTitle}>VIDEO</h2>
+            {videos === null ? (
+              <p className={styles.comingSoon}>
+                <a
+                  className={styles.channelLink}
+                  href={CHANNEL_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  YouTube チャンネルで動画を見る
+                </a>
+              </p>
+            ) : videos.length > 0 ? (
+              <>
+                <ul className={styles.videos}>
+                  {videos.map((video) => (
+                    <li key={video.id}>
+                      <a
+                        className={styles.video}
+                        href={`https://www.youtube.com/watch?v=${video.id}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <img
+                          className={styles.videoThumbnail}
+                          src={video.thumbnail}
+                          alt=""
+                          width="320"
+                          height="180"
+                          loading="lazy"
+                        />
+                        <h3 className={styles.videoTitle}>{video.title}</h3>
+                        <time className={styles.videoDate} dateTime={video.publishedAt}>
+                          {dateFormat.format(new Date(video.publishedAt))}
+                        </time>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <p className={styles.videoCredit}>
+                  動画の情報は YouTube API Services から取得しています(
+                  <a href="https://www.youtube.com/t/terms" target="_blank" rel="noreferrer">
+                    YouTube 利用規約
+                  </a>
+                  、
+                  <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">
+                    Google プライバシーポリシー
+                  </a>
+                  )
+                </p>
+              </>
+            ) : (
+              <p className={styles.comingSoon}>COMING SOON...</p>
+            )}
           </Container>
         </section>
 

@@ -5,8 +5,10 @@ const siteUrl = "https://10count.shimon-ch.workers.dev";
 export default defineConfig({
   target: "cloudflare",
   output: "static",
+  routing: { isr: true },
   cloudflare: {
     name: "10count",
+    account_id: "90d4fc1d7b328f3b739b2969f3b04d6b",
   },
   worker: {
     compatibility_date: "2026-03-24",

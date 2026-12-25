@@ -10,5 +10,5 @@
     "types": ["void/env", "vite-plus/client"],
     "jsx": "react-jsx"
   },
-  "include": ["components", "pages", "styles"]
+  "include": ["components", "lib", "pages", "styles", "env.ts"]
 }
